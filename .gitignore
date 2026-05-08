@@ -1,0 +1,43 @@
+# Rust
+target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# Node
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local dev state
+.local/
+*.sqlite
+*.sqlite-journal
+
+# Build artifacts
+backend/target/
+agent/target/
+frontend/dist/
+frontend/build/
+
+# Logs
+*.log
+logs/
