@@ -1,0 +1,13 @@
+[package]
+name = "uem-telemetry"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tracing.workspace = true
+tracing-subscriber.workspace = true
+metrics.workspace = true
+metrics-exporter-prometheus.workspace = true
+once_cell.workspace = true
+anyhow.workspace = true
