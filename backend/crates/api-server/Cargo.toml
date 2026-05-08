@@ -1,0 +1,53 @@
+[package]
+name = "api-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "api-server"
+path = "src/main.rs"
+
+[dependencies]
+tokio.workspace = true
+axum.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+hyper.workspace = true
+http.workspace = true
+http-body-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+sqlx.workspace = true
+dotenvy.workspace = true
+config.workspace = true
+once_cell.workspace = true
+url.workspace = true
+hex.workspace = true
+base64.workspace = true
+ipnetwork.workspace = true
+mime.workspace = true
+async-trait.workspace = true
+
+utoipa.workspace = true
+utoipa-swagger-ui.workspace = true
+
+uem-db = { path = "../db" }
+uem-crypto = { path = "../crypto" }
+uem-telemetry = { path = "../telemetry" }
+uem-auth = { path = "../auth" }
+uem-audit-service = { path = "../audit-service" }
+uem-device-service = { path = "../device-service" }
+uem-app-service = { path = "../app-service" }
+uem-policy-service = { path = "../policy-service" }
+uem-update-service = { path = "../update-service" }
+uem-package-service = { path = "../package-service" }
+shared-types = { path = "../shared-types" }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
