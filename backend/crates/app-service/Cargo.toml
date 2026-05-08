@@ -1,0 +1,20 @@
+[package]
+name = "uem-app-service"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sqlx.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+thiserror.workspace = true
+hex.workspace = true
+
+uem-db = { path = "../db" }
+uem-audit-service = { path = "../audit-service" }
+shared-types = { path = "../shared-types" }

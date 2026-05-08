@@ -1,0 +1,25 @@
+[package]
+name = "uem-worker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "worker"
+path = "src/main.rs"
+
+[dependencies]
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+sqlx.workspace = true
+dotenvy.workspace = true
+
+uem-db = { path = "../db" }
+uem-telemetry = { path = "../telemetry" }
+uem-audit-service = { path = "../audit-service" }
+uem-update-service = { path = "../update-service" }
