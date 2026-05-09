@@ -21,6 +21,8 @@ pub enum AppServiceError {
     Conflict(String),
     #[error("db error: {0}")]
     Db(#[from] sqlx::Error),
+    #[error("serialization error: {0}")]
+    Serde(#[from] serde_json::Error),
 }
 
 pub async fn create_application(

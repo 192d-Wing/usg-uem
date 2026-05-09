@@ -16,6 +16,7 @@ jsonwebtoken.workspace = true
 sqlx.workspace = true
 http.workspace = true
 async-trait.workspace = true
+hex.workspace = true
 
 uem-db = { path = "../db" }
 shared-types = { path = "../shared-types" }

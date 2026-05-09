@@ -43,11 +43,14 @@ async fn main() -> Result<()> {
         }),
         run_periodic("update_metadata_sync", Duration::from_secs(900), {
             let pool = pool.clone();
-            move || async move {
-                if let Err(e) = uem_update_service::metadata::sync(&pool).await {
-                    error!(error=%e, "update metadata sync failed");
+            move || {
+                let pool = pool.clone();
+                async move {
+                    if let Err(e) = uem_update_service::metadata::sync(&pool).await {
+                        error!(error=%e, "update metadata sync failed");
+                    }
+                    Ok(())
                 }
-                Ok(())
             }
         }),
     );

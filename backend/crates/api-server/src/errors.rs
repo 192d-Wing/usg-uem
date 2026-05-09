@@ -94,6 +94,7 @@ impl From<uem_app_service::AppServiceError> for AppError {
             uem_app_service::AppServiceError::Validation(m) => AppError::Validation(m),
             uem_app_service::AppServiceError::Conflict(m) => AppError::Conflict(m),
             uem_app_service::AppServiceError::Db(e) => AppError::from(e),
+            uem_app_service::AppServiceError::Serde(e) => AppError::Internal(e.to_string()),
         }
     }
 }

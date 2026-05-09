@@ -7,7 +7,7 @@
 //! migration `0099_replay_unique.sql.todo`). MVP implementation rejects
 //! check-ins whose nonce was seen for the same device in the last 24h.
 
-use chrono::{DateTime, Duration, Utc};
+use chrono::{DateTime, Utc};
 use ipnetwork::IpNetwork;
 use sqlx::PgPool;
 use tracing::warn;

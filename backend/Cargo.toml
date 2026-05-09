@@ -33,7 +33,7 @@ async-trait = "0.1"
 # Web
 axum = { version = "0.7", features = ["macros", "multipart"] }
 tower = { version = "0.5", features = ["util", "limit", "timeout"] }
-tower-http = { version = "0.5", features = ["trace", "cors", "compression-gzip", "request-id", "limit"] }
+tower-http = { version = "0.5", features = ["trace", "cors", "compression-gzip", "request-id", "limit", "timeout"] }
 hyper = "1"
 http = "1"
 http-body-util = "0.1"

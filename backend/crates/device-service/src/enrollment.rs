@@ -11,6 +11,7 @@
 //! TODO(prod): replace stub PEM with real CA-issued cert generated from the
 //! supplied CSR; see `crypto/ca.rs` placeholder. Add CRL/OCSP integration.
 
+use base64::Engine;
 use chrono::{DateTime, Utc};
 use sqlx::PgPool;
 use tracing::{info, warn};

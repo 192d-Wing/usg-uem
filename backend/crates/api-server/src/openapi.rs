@@ -12,7 +12,6 @@ use utoipa::OpenApi;
 #[openapi(
     info(
         title = "USG-UEM API",
-        version = env!("CARGO_PKG_VERSION"),
         description = "Sovereign Unified Endpoint Management API. \
                        Admin (OIDC), Device (mTLS), and Public surfaces."
     ),

@@ -8,6 +8,7 @@ use axum::{
     Router,
 };
 use serde_json::json;
+use utoipa::OpenApi;
 
 use crate::{app_state::AppState, openapi::ApiDoc};
 

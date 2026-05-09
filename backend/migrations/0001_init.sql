@@ -247,10 +247,11 @@ CREATE TABLE group_memberships (
     group_id  UUID NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
     device_id UUID REFERENCES devices(id) ON DELETE CASCADE,
     user_id   UUID REFERENCES users(id) ON DELETE CASCADE,
+    target_id UUID GENERATED ALWAYS AS (COALESCE(device_id, user_id)) STORED,
     added_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
     -- exactly one target type:
     CHECK ((device_id IS NULL) <> (user_id IS NULL)),
-    PRIMARY KEY (group_id, COALESCE(device_id, user_id))
+    PRIMARY KEY (group_id, target_id)
 );
 
 CREATE TABLE dynamic_group_rules (
