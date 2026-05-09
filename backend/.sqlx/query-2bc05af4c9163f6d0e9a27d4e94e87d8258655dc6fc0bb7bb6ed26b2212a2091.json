@@ -1,0 +1,142 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            aa.id                    AS \"assignment_id!\",\n            a.id                     AS \"application_id!\",\n            av.id                    AS \"application_version_id!\",\n            a.name                   AS \"app_name!\",\n            av.version               AS \"version!\",\n            aa.intent                AS \"intent!\",\n            aa.priority              AS \"priority!\",\n            aa.deadline              AS \"deadline\",\n            av.install_command       AS \"install_command!\",\n            av.uninstall_command,\n            av.install_context       AS \"install_context!\",\n            av.install_timeout_secs  AS \"install_timeout_secs!\",\n            av.restart_behavior      AS \"restart_behavior!\",\n            av.return_codes          AS \"return_codes!\",\n            ap.id                    AS \"package_id!\",\n            ap.object_key            AS \"object_key!\",\n            ap.size_bytes            AS \"size_bytes!\",\n            ap.sha256                AS \"sha256!\",\n            ap.signature,\n            ap.file_name,\n            ap.content_type\n        FROM application_assignments aa\n        JOIN application_versions av ON av.id = aa.application_version_id\n        JOIN applications a          ON a.id = av.application_id\n        JOIN application_packages ap ON ap.application_version_id = av.id\n        LEFT JOIN group_memberships gm ON gm.group_id = aa.group_id AND gm.device_id = $1\n        WHERE\n            (aa.device_id = $1 OR gm.device_id = $1)\n            AND (aa.not_before IS NULL OR aa.not_before <= now())\n            AND a.is_archived = false\n        ORDER BY aa.priority ASC, aa.created_at ASC\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "assignment_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "application_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "application_version_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 3,
+        "name": "app_name!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "version!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "intent!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "priority!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 7,
+        "name": "deadline",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 8,
+        "name": "install_command!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "uninstall_command",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 10,
+        "name": "install_context!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 11,
+        "name": "install_timeout_secs!",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 12,
+        "name": "restart_behavior!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 13,
+        "name": "return_codes!",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 14,
+        "name": "package_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 15,
+        "name": "object_key!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 16,
+        "name": "size_bytes!",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 17,
+        "name": "sha256!",
+        "type_info": "Bytea"
+      },
+      {
+        "ordinal": 18,
+        "name": "signature",
+        "type_info": "Bytea"
+      },
+      {
+        "ordinal": 19,
+        "name": "file_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 20,
+        "name": "content_type",
+        "type_info": "Text"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "2bc05af4c9163f6d0e9a27d4e94e87d8258655dc6fc0bb7bb6ed26b2212a2091"
+}

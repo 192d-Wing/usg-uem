@@ -1,0 +1,34 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT d.id as device_id, d.tenant_id as tenant_id, d.is_retired as is_retired\n        FROM device_identities di\n        JOIN devices d ON d.id = di.device_id\n        WHERE di.cert_thumbprint_sha256 = $1\n          AND di.revoked_at IS NULL\n          AND now() BETWEEN di.not_before AND di.not_after\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "device_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "tenant_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "is_retired",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Bytea"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "cc9180f9055f8f29268a009487e2e4bf2de95fc63981690e6c74f3064c5322ae"
+}

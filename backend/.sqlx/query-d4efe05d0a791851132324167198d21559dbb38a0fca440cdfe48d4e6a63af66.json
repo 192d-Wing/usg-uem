@@ -1,0 +1,72 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO application_packages (\n            tenant_id, application_version_id, object_key, size_bytes,\n            sha256, signature, content_type, file_name, uploaded_by\n        ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)\n        ON CONFLICT (application_version_id) DO UPDATE SET\n            object_key = EXCLUDED.object_key,\n            size_bytes = EXCLUDED.size_bytes,\n            sha256     = EXCLUDED.sha256,\n            signature  = EXCLUDED.signature,\n            content_type = EXCLUDED.content_type,\n            file_name  = EXCLUDED.file_name,\n            uploaded_by= EXCLUDED.uploaded_by,\n            uploaded_at= now()\n        RETURNING id, application_version_id, object_key, size_bytes, sha256,\n                  file_name, content_type, uploaded_at\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "application_version_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "object_key",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "size_bytes",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 4,
+        "name": "sha256",
+        "type_info": "Bytea"
+      },
+      {
+        "ordinal": 5,
+        "name": "file_name",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "content_type",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "uploaded_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Int8",
+        "Bytea",
+        "Bytea",
+        "Text",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "d4efe05d0a791851132324167198d21559dbb38a0fca440cdfe48d4e6a63af66"
+}

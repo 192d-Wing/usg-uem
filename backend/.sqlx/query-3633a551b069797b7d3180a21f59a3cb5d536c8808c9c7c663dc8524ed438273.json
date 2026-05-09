@@ -1,0 +1,84 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id, tenant_id, hostname, serial_number, os_family, os_version, os_build,\n               agent_version, compliance_state, last_checkin_at, is_retired\n        FROM devices\n        WHERE tenant_id = $1\n          AND ($3::text IS NULL OR hostname ILIKE $3 OR serial_number ILIKE $3)\n        ORDER BY last_checkin_at DESC NULLS LAST\n        LIMIT $2\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "tenant_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "hostname",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "serial_number",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "os_family",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "os_version",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "os_build",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "agent_version",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "compliance_state",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "last_checkin_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 10,
+        "name": "is_retired",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "3633a551b069797b7d3180a21f59a3cb5d536c8808c9c7c663dc8524ed438273"
+}

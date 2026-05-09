@@ -1,0 +1,82 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id as \"id!\", occurred_at as \"occurred_at!\", actor_kind as \"actor_kind!\",\n               actor_id, action as \"action!\", resource_kind, resource_id,\n               before, after, prev_hash as \"prev_hash!\", row_hash as \"row_hash!\"\n        FROM audit_events\n        WHERE tenant_id = $1\n        ORDER BY occurred_at ASC, id ASC\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "occurred_at!",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 2,
+        "name": "actor_kind!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "actor_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 4,
+        "name": "action!",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "resource_kind",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "resource_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 7,
+        "name": "before",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 8,
+        "name": "after",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 9,
+        "name": "prev_hash!",
+        "type_info": "Bytea"
+      },
+      {
+        "ordinal": 10,
+        "name": "row_hash!",
+        "type_info": "Bytea"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "a3026b641a2630c5cfa9329e0859ed88cb662371842d36a772df559f3bc780ad"
+}

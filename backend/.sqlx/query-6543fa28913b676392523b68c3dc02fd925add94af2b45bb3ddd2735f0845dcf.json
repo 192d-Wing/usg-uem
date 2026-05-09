@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO device_identities (\n            device_id, cert_thumbprint_sha256, cert_pem, not_before, not_after\n        ) VALUES ($1,$2,$3,$4,$5)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Bytea",
+        "Text",
+        "Timestamptz",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6543fa28913b676392523b68c3dc02fd925add94af2b45bb3ddd2735f0845dcf"
+}

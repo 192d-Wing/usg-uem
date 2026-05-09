@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT 1::bigint AS \"x?\"\n        FROM device_checkins\n        WHERE device_id = $1\n          AND nonce = $2\n          AND occurred_at > now() - interval '24 hours'\n        LIMIT 1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "x?",
+        "type_info": "Int8"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Bytea"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "3bfac6ede4384513482e08586e3956912103aa8eec3f1c571149e26f65ee9614"
+}

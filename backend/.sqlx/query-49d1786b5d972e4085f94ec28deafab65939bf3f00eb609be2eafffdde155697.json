@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO enrollment_tokens (\n            id, tenant_id, profile_id, secret_hash, max_uses,\n            not_before, expires_at, created_by\n        )\n        VALUES ($1,$2,$3,$4,$5, now(), $6, $7)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Bytea",
+        "Int4",
+        "Timestamptz",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "49d1786b5d972e4085f94ec28deafab65939bf3f00eb609be2eafffdde155697"
+}

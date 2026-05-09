@@ -1,0 +1,83 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id, tenant_id, hostname, serial_number, os_family, os_version, os_build,\n               agent_version, compliance_state, last_checkin_at, is_retired\n        FROM devices\n        WHERE id = $1 AND tenant_id = $2\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "tenant_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "hostname",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "serial_number",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "os_family",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "os_version",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "os_build",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "agent_version",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "compliance_state",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "last_checkin_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 10,
+        "name": "is_retired",
+        "type_info": "Bool"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false
+    ]
+  },
+  "hash": "40421fb7f609a169da8d46fce633d1e0a0e8f743c33e6b38bdf043ac33200ed6"
+}

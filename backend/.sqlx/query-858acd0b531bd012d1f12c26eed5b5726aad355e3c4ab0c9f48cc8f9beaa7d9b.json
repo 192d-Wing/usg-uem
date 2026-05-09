@@ -1,0 +1,94 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT device_id as \"device_id!\",\n               collected_at as \"collected_at!\",\n               tpm_present, secure_boot, bitlocker_state,\n               cpu_model, cpu_cores, ram_bytes,\n               network_adapters as \"network_adapters!\",\n               disks as \"disks!\",\n               installed_apps as \"installed_apps!\",\n               installed_updates as \"installed_updates!\",\n               local_users as \"local_users!\"\n        FROM device_inventory\n        WHERE device_id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "device_id!",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "collected_at!",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 2,
+        "name": "tpm_present",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 3,
+        "name": "secure_boot",
+        "type_info": "Bool"
+      },
+      {
+        "ordinal": 4,
+        "name": "bitlocker_state",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "cpu_model",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "cpu_cores",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 7,
+        "name": "ram_bytes",
+        "type_info": "Int8"
+      },
+      {
+        "ordinal": 8,
+        "name": "network_adapters!",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 9,
+        "name": "disks!",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 10,
+        "name": "installed_apps!",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 11,
+        "name": "installed_updates!",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 12,
+        "name": "local_users!",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "858acd0b531bd012d1f12c26eed5b5726aad355e3c4ab0c9f48cc8f9beaa7d9b"
+}

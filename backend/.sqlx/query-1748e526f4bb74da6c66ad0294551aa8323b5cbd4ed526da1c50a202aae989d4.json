@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n            INSERT INTO deployment_status (\n                tenant_id, assignment_id, device_id,\n                state, exit_code, started_at, completed_at,\n                last_error, logs_ref, attempt, updated_at\n            ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,now())\n            ON CONFLICT (assignment_id, device_id) DO UPDATE SET\n                state = EXCLUDED.state,\n                exit_code = EXCLUDED.exit_code,\n                started_at = EXCLUDED.started_at,\n                completed_at = EXCLUDED.completed_at,\n                last_error = EXCLUDED.last_error,\n                logs_ref = EXCLUDED.logs_ref,\n                attempt = EXCLUDED.attempt,\n                updated_at = now()\n            ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Int4",
+        "Timestamptz",
+        "Timestamptz",
+        "Text",
+        "Text",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "1748e526f4bb74da6c66ad0294551aa8323b5cbd4ed526da1c50a202aae989d4"
+}

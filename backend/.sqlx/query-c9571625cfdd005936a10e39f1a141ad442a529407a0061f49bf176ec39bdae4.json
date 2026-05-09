@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO device_checkins (\n            tenant_id, device_id, occurred_at, agent_version, os_build, client_ip, nonce\n        ) VALUES ($1,$2,$3,$4,$5,$6,$7)\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Timestamptz",
+        "Text",
+        "Text",
+        "Inet",
+        "Bytea"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c9571625cfdd005936a10e39f1a141ad442a529407a0061f49bf176ec39bdae4"
+}

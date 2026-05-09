@@ -1,0 +1,80 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT id, tenant_id, occurred_at, actor_kind, actor_id, action,\n               resource_kind, resource_id, before, after\n        FROM audit_events\n        WHERE tenant_id = $1\n          AND occurred_at >= $2\n          AND ($3::text IS NULL OR action = $3)\n          AND ($4::text IS NULL OR resource_kind = $4)\n        ORDER BY occurred_at DESC, id DESC\n        LIMIT $5\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "tenant_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "occurred_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 3,
+        "name": "actor_kind",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "actor_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 5,
+        "name": "action",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "resource_kind",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "resource_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 8,
+        "name": "before",
+        "type_info": "Jsonb"
+      },
+      {
+        "ordinal": 9,
+        "name": "after",
+        "type_info": "Jsonb"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz",
+        "Text",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "5d2c1ceb448a28a7589b2313ef2c06c60acbd92147525cc49f5543341b729587"
+}

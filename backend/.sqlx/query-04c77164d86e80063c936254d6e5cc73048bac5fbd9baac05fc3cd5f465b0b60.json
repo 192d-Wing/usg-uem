@@ -1,0 +1,27 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO audit_events (\n            id, tenant_id, occurred_at,\n            actor_kind, actor_id,\n            action, resource_kind, resource_id,\n            client_ip, user_agent,\n            before, after,\n            prev_hash, row_hash\n        ) VALUES (\n            $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14\n        )\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Timestamptz",
+        "Text",
+        "Uuid",
+        "Text",
+        "Text",
+        "Uuid",
+        "Inet",
+        "Text",
+        "Jsonb",
+        "Jsonb",
+        "Bytea",
+        "Bytea"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "04c77164d86e80063c936254d6e5cc73048bac5fbd9baac05fc3cd5f465b0b60"
+}

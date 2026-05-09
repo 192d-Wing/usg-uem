@@ -1,0 +1,85 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO application_versions (\n            tenant_id, application_id, version, architecture,\n            install_command, uninstall_command,\n            install_context, install_timeout_secs, restart_behavior, return_codes\n        ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)\n        RETURNING id, application_id, version, architecture, install_command,\n                  uninstall_command, install_context, install_timeout_secs,\n                  restart_behavior, created_at\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 1,
+        "name": "application_id",
+        "type_info": "Uuid"
+      },
+      {
+        "ordinal": 2,
+        "name": "version",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 3,
+        "name": "architecture",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 4,
+        "name": "install_command",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 5,
+        "name": "uninstall_command",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 6,
+        "name": "install_context",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 7,
+        "name": "install_timeout_secs",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 8,
+        "name": "restart_behavior",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 9,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Int4",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "602e0b9da63f8b4c427495c37a657dd47687f584107ef647dfe4520b5c2604c4"
+}
