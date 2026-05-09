@@ -1,0 +1,103 @@
+# Default values for usg-uem. Override per-environment via
+#   helm install usg-uem deploy/helm/usg-uem -f my-values.yaml.
+
+image:
+  registry: ghcr.io
+  repository: 192d-wing/usg-uem
+  pullPolicy: IfNotPresent
+  # Tag suffix is appended per-component:
+  #   api-server -> "<tag>-api-server"
+  #   worker     -> "<tag>-worker"
+  #   frontend   -> "<tag>-frontend"
+  tag: "0.1.0"
+
+api:
+  replicas: 2
+  service:
+    type: ClusterIP
+    port: 8080
+  resources:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits:   { cpu: 1,    memory: 512Mi }
+  env:
+    APP_ENV: production
+    RUST_LOG: info,sqlx=warn,tower_http=info
+    API_BIND_ADDR: 0.0.0.0:8080
+    DEVICE_API_REQUIRE_MTLS: "true"
+
+worker:
+  replicas: 1
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits:   { cpu: 500m, memory: 256Mi }
+  env:
+    RUST_LOG: info,sqlx=warn
+
+frontend:
+  replicas: 2
+  service:
+    type: ClusterIP
+    port: 80
+  resources:
+    requests: { cpu: 25m, memory: 32Mi }
+    limits:   { cpu: 200m, memory: 128Mi }
+
+# Connection strings to externally-operated datastores. The chart never
+# stands up Postgres/Redis/MinIO itself — see Chart.yaml.
+externalDatabases:
+  postgresUrlSecret:
+    name: usg-uem-secrets
+    key: database-url
+  redisUrl: redis://usg-uem-redis:6379
+
+objectStore:
+  endpoint: http://usg-uem-minio:9000
+  bucket: uem-packages
+  forcePathStyle: true
+  credentialSecret:
+    name: usg-uem-secrets
+    accessKey: object-store-access-key
+    secretKey: object-store-secret-key
+
+# Shared secret references. The Secret itself is created out-of-band
+# (sealed-secrets / sops / vault-injector). Required keys:
+#   database-url
+#   enrollment-token-pepper
+#   policy-signing-key-base64
+#   object-store-access-key
+#   object-store-secret-key
+secretsName: usg-uem-secrets
+
+ingress:
+  enabled: true
+  className: nginx
+  admin:
+    host: uem-admin.example.gov
+    tlsSecret: uem-admin-tls
+  device:
+    # mTLS is terminated at the ingress; the ingress controller is
+    # expected to surface the client cert thumbprint as
+    # `X-Client-Cert-Thumbprint`. nginx-ingress: see
+    # `nginx.ingress.kubernetes.io/auth-tls-*` annotations.
+    host: uem-device.example.gov
+    tlsSecret: uem-device-tls
+    caSecret:  uem-device-ca
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  fsGroup: 65532
+
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+  seccompProfile:
+    type: RuntimeDefault

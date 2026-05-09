@@ -1,0 +1,14 @@
+apiVersion: v2
+name: usg-uem
+description: USG-UEM platform — api-server, worker, and frontend.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+kubeVersion: ">=1.27.0"
+maintainers:
+  - name: USG-UEM Authors
+
+# Datastores (Postgres, Redis, MinIO) are intentionally NOT subcharts.
+# Production deployments expect those to be operated separately —
+# CrunchyData postgres-operator, redis-operator, MinIO operator, or the
+# managed equivalents. Configure connection strings via `values.yaml`.

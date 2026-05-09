@@ -1,0 +1,37 @@
+[Unit]
+Description=USG-UEM background worker
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=usg-uem
+Group=usg-uem
+EnvironmentFile=/etc/usg-uem/worker.env
+ExecStart=/usr/local/bin/usg-uem-worker
+Restart=on-failure
+RestartSec=5s
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+ReadWritePaths=/var/lib/usg-uem
+StateDirectory=usg-uem
+
+[Install]
+WantedBy=multi-user.target

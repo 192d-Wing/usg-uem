@@ -1,0 +1,70 @@
+{{- if .Values.ingress.enabled }}
+# Admin / public surface (frontend + admin API). No client cert.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "usg-uem.fullname" . }}-admin
+  labels: {{- include "usg-uem.commonLabels" . | nindent 4 }}
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  tls:
+    - hosts: [{{ .Values.ingress.admin.host | quote }}]
+      secretName: {{ .Values.ingress.admin.tlsSecret }}
+  rules:
+    - host: {{ .Values.ingress.admin.host | quote }}
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "usg-uem.fullname" . }}-api
+                port: { number: {{ .Values.api.service.port }} }
+          - path: /healthz
+            pathType: Exact
+            backend:
+              service:
+                name: {{ include "usg-uem.fullname" . }}-api
+                port: { number: {{ .Values.api.service.port }} }
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "usg-uem.fullname" . }}-frontend
+                port: { number: {{ .Values.frontend.service.port }} }
+---
+# Device API surface — requires client certs. Pass-through paths only.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "usg-uem.fullname" . }}-device
+  labels: {{- include "usg-uem.commonLabels" . | nindent 4 }}
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    # Require + pass through the client cert. The api-server reads the
+    # ssl-client-fingerprint header (X-Client-Cert-Thumbprint).
+    nginx.ingress.kubernetes.io/auth-tls-verify-client: "on"
+    nginx.ingress.kubernetes.io/auth-tls-secret: "{{ .Release.Namespace }}/{{ .Values.ingress.device.caSecret }}"
+    nginx.ingress.kubernetes.io/auth-tls-pass-certificate-to-upstream: "true"
+    nginx.ingress.kubernetes.io/configuration-snippet: |
+      proxy_set_header X-Client-Cert-Thumbprint $ssl_client_fingerprint;
+      proxy_set_header X-Client-Cert-Subject    $ssl_client_s_dn;
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  tls:
+    - hosts: [{{ .Values.ingress.device.host | quote }}]
+      secretName: {{ .Values.ingress.device.tlsSecret }}
+  rules:
+    - host: {{ .Values.ingress.device.host | quote }}
+      http:
+        paths:
+          - path: /api/v1/device/
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "usg-uem.fullname" . }}-api
+                port: { number: {{ .Values.api.service.port }} }
+{{- end }}

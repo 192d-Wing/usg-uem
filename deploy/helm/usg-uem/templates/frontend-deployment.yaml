@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "usg-uem.fullname" . }}-frontend
+  labels: {{- include "usg-uem.commonLabels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.frontend.replicas }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "usg-uem.name" . }}
+      app.kubernetes.io/component: frontend
+  template:
+    metadata:
+      labels:
+        {{- include "usg-uem.commonLabels" . | nindent 8 }}
+        app.kubernetes.io/component: frontend
+    spec:
+      serviceAccountName: {{ include "usg-uem.serviceAccountName" . }}
+      securityContext: {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: frontend
+          image: {{ include "usg-uem.image" (list .Values "frontend") }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          # nginx writes to /var/cache/nginx + /var/run; can't run with
+          # readOnlyRootFilesystem unless we mount tmpfs there. Keep it
+          # off here; prod hardening adds the tmpfs mounts.
+          securityContext:
+            {{- omit .Values.containerSecurityContext "readOnlyRootFilesystem" | toYaml | nindent 12 }}
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+          readinessProbe:
+            httpGet: { path: /, port: http }
+            initialDelaySeconds: 2
+            periodSeconds: 10
+          resources: {{- toYaml .Values.frontend.resources | nindent 12 }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "usg-uem.fullname" . }}-frontend
+  labels: {{- include "usg-uem.commonLabels" . | nindent 4 }}
+spec:
+  type: {{ .Values.frontend.service.type }}
+  ports:
+    - name: http
+      port: {{ .Values.frontend.service.port }}
+      targetPort: http
+  selector:
+    app.kubernetes.io/name: {{ include "usg-uem.name" . }}
+    app.kubernetes.io/component: frontend

@@ -1,0 +1,126 @@
+# Local-dev stack. From the repo root:
+#
+#     docker compose -f deploy/docker-compose.yml up -d
+#
+# Brings up Postgres, Redis, MinIO, the api-server, the worker, and the
+# frontend. The agent is not part of the compose — it installs on
+# devices, not on the platform host.
+
+name: usg-uem-dev
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: uem
+      POSTGRES_PASSWORD: uem
+      POSTGRES_DB: uem
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U uem -d uem"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  minio:
+    image: minio/minio:latest
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - minio-data:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/minio/health/live"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  # One-shot bucket bootstrap. Creates the uem-packages bucket if missing.
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >-
+      sh -c "
+      mc alias set local http://minio:9000 minioadmin minioadmin &&
+      (mc ls local/uem-packages > /dev/null 2>&1 || mc mb local/uem-packages) &&
+      mc anonymous set download local/uem-packages
+      "
+    restart: "no"
+
+  api-server:
+    build:
+      context: ..
+      dockerfile: deploy/docker/backend.Dockerfile
+      args:
+        BIN_NAME: api-server
+    environment:
+      RUST_LOG: info,sqlx=warn,tower_http=info
+      APP_ENV: development
+      API_BIND_ADDR: 0.0.0.0:8080
+      API_PUBLIC_BASE_URL: http://localhost:8080
+      DATABASE_URL: postgres://uem:uem@postgres:5432/uem
+      REDIS_URL: redis://redis:6379
+      OBJECT_STORE_ENDPOINT: http://minio:9000
+      OBJECT_STORE_BUCKET: uem-packages
+      OBJECT_STORE_ACCESS_KEY: minioadmin
+      OBJECT_STORE_SECRET_KEY: minioadmin
+      OBJECT_STORE_FORCE_PATH_STYLE: "true"
+      CDN_BASE_URL: http://localhost:9000/uem-packages
+      ENROLLMENT_TOKEN_PEPPER: dev-pepper-change-me
+      DEVICE_API_REQUIRE_MTLS: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+  worker:
+    build:
+      context: ..
+      dockerfile: deploy/docker/backend.Dockerfile
+      args:
+        BIN_NAME: worker
+    environment:
+      RUST_LOG: info,sqlx=warn
+      APP_ENV: development
+      DATABASE_URL: postgres://uem:uem@postgres:5432/uem
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/docker/frontend.Dockerfile
+    depends_on:
+      - api-server
+    ports:
+      - "5173:80"
+
+volumes:
+  postgres-data:
+  minio-data:

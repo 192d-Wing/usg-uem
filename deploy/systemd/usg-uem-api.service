@@ -1,0 +1,43 @@
+[Unit]
+Description=USG-UEM API server
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=usg-uem
+Group=usg-uem
+EnvironmentFile=/etc/usg-uem/api.env
+ExecStart=/usr/local/bin/usg-uem-api-server
+Restart=on-failure
+RestartSec=5s
+
+# Hardening: limit blast radius on bare-metal installs.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+# The api-server only needs to read /etc/usg-uem and write to its own
+# state dir (none today; reserved for the offline audit-export cache).
+ReadWritePaths=/var/lib/usg-uem
+StateDirectory=usg-uem
+
+# Listen on the standard port. Bind capability isn't needed for >1024.
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
