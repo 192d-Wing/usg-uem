@@ -1,0 +1,18 @@
+[package]
+name = "uem-agent-app-deploy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio = { workspace = true, features = ["full", "process"] }
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+chrono.workspace = true
+
+uem-agent-wire = { path = "../wire" }
+uem-agent-downloader = { path = "../downloader" }
+uem-agent-config = { path = "../config" }

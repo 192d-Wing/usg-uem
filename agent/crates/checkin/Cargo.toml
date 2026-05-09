@@ -1,0 +1,20 @@
+[package]
+name = "uem-agent-checkin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+chrono.workspace = true
+rand.workspace = true
+base64.workspace = true
+
+uem-agent-wire = { path = "../wire" }
+uem-agent-config = { path = "../config" }
+uem-agent-identity = { path = "../identity" }

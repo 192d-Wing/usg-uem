@@ -1,0 +1,17 @@
+[package]
+name = "uem-agent-downloader"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tokio = { workspace = true, features = ["full", "fs"] }
+reqwest.workspace = true
+sha2.workspace = true
+hex.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+futures.workspace = true
+bytes.workspace = true
+
+uem-agent-crypto = { path = "../crypto" }

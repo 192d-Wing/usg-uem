@@ -1,0 +1,31 @@
+[package]
+name = "uem-agent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "uem-agent"
+path = "src/main.rs"
+
+[dependencies]
+tokio.workspace = true
+reqwest.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+chrono.workspace = true
+clap = { version = "4", features = ["derive"] }
+
+uem-agent-config = { path = "../config" }
+uem-agent-wire = { path = "../wire" }
+uem-agent-logging = { path = "../logging" }
+uem-agent-identity = { path = "../identity" }
+uem-agent-enrollment = { path = "../enrollment" }
+uem-agent-checkin = { path = "../checkin" }
+uem-agent-policy = { path = "../policy" }
+uem-agent-app-deploy = { path = "../app_deploy" }
+uem-agent-update-manager = { path = "../update_manager" }
+uem-agent-inventory = { path = "../inventory" }
+uem-agent-compliance = { path = "../compliance" }
+uem-agent-command-queue = { path = "../command_queue" }
+uem-agent-diagnostics = { path = "../diagnostics" }

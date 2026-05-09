@@ -1,0 +1,81 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/service",
+    "crates/wire",
+    "crates/crypto",
+    "crates/logging",
+    "crates/config",
+    "crates/identity",
+    "crates/enrollment",
+    "crates/checkin",
+    "crates/policy",
+    "crates/app_deploy",
+    "crates/update_manager",
+    "crates/inventory",
+    "crates/compliance",
+    "crates/command_queue",
+    "crates/downloader",
+    "crates/diagnostics",
+]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["USG-UEM Authors"]
+rust-version = "1.78"
+
+[workspace.dependencies]
+tokio = { version = "1.38", features = ["full"] }
+async-trait = "0.1"
+
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream"] }
+http = "1"
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+thiserror = "1"
+anyhow = "1"
+
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+
+sha2 = "0.10"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+rand = "0.8"
+base64 = "0.22"
+hex = "0.4"
+
+bytes = "1"
+futures = "0.3"
+url = { version = "2", features = ["serde"] }
+
+dirs = "5"
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+# Reserved for the upcoming DPAPI-backed identity wrapping. Unused at the
+# crate level until M3's TODO(prod) for windows secret storage lands.
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Security_Cryptography",
+    "Win32_System_Memory",
+    "Win32_System_Services",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+debug = 0
+panic = "abort"
+
+[profile.dev]
+opt-level = 0
+debug = true
